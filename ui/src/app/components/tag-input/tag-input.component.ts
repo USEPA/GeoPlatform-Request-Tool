@@ -12,7 +12,7 @@ import {
   MatAutocomplete,
   MatAutocompleteSelectedEvent, MatAutocompleteTrigger, MatOption
 } from '@angular/material/autocomplete';
-import {MatChipGrid, MatChipInput, MatChipInputEvent, MatChipRow} from '@angular/material/chips';
+import {MatChipGrid, MatChipInput, MatChipInputEvent, MatChipRemove, MatChipRow} from '@angular/material/chips';
 import {MatFormField, MatHint, MatLabel} from "@angular/material/input";
 import {MatIcon} from "@angular/material/icon";
 import {AsyncPipe} from "@angular/common";
@@ -32,6 +32,7 @@ export interface TagItem {
     MatLabel,
     MatChipGrid,
     MatChipRow,
+    MatChipRemove,
     MatIcon,
     ReactiveFormsModule,
     MatAutocompleteTrigger,

@@ -68,7 +68,7 @@ export class FieldCoordErRequestFormComponent implements OnInit {
     this.responseService = new BaseService('v1/responses', http, loadingService);
     this.roleService = new BaseService('v1/agol/roles', http, loadingService);
     this.groupService = new BaseService('v1/agol/groups', http, loadingService);
-    this.sponsorsService = new BaseService('/v1/sponsors', http, loadingService);
+    this.sponsorsService = new BaseService('v1/sponsors', http, loadingService);
   }
 
   ngOnInit() {
