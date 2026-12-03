@@ -61,6 +61,7 @@ export class RequestFormComponent implements OnInit {
   }
 
   setResponses() {
+    this.requestForm.controls.response.disable();
     const queryParams = this.activatedRoute.snapshot.queryParamMap;
     const params = {
       is_disabled: false,
@@ -72,6 +73,7 @@ export class RequestFormComponent implements OnInit {
           this.requestForm.patchValue({response: r[0].id});
         }
       }),
+      finalize(() => this.requestForm.controls.response.enable()),
     );
   }
 

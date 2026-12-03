@@ -80,9 +80,8 @@ describe('Approve – update_user_type_and_role error handling', () => {
     cy.get('input[formcontrolname="last_name"]').type(TEST.last_name);
     cy.get('input[formcontrolname="email"]').type(TEST.email);
     cy.get('input[formcontrolname="organization"]').type(TEST.organization);
-    cy.get('body').click();
-    cy.get('mat-select[formcontrolname="response"]').click();
-    cy.get('mat-option', {timeout: 30000}).contains(TEST.response).click();
+    cy.get('mat-select[formcontrolname="response"]:not([aria-disabled="true"])', {timeout: 30000}).click();
+    cy.get('mat-option').contains(TEST.response).click();
     cy.get('button').contains('Submit').click();
     cy.get(SNACKBAR, {timeout: 30000}).should('contain', 'Request has been successfully submitted');
 

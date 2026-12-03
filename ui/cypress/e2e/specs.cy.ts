@@ -14,7 +14,7 @@ describe('Anonymous submission', () => {
     cy.get('mat-error').first().should('contain', 'Not a valid email')
 
     cy.get('input[formcontrolname="email"]').type('@epa.gov')
-    cy.get('mat-select[formcontrolname="response"]').click();
+    cy.get('mat-select[formcontrolname="response"]:not([aria-disabled="true"])', {timeout: 30000}).click();
     cy.get('mat-option', {timeout: 30000}).contains('R09 Testing').click();
     // cy.solveGoogleReCAPTCHA();
 
@@ -27,7 +27,7 @@ describe('Anonymous submission', () => {
     cy.get('input[formcontrolname="last_name"]').type('User')
     cy.get('input[formcontrolname="email"]').type('notanemail@epa.gov')
     cy.get('input[formcontrolname="organization"]').type('some org')
-    cy.get('mat-select[formcontrolname="response"]').click();
+    cy.get('mat-select[formcontrolname="response"]:not([aria-disabled="true"])', {timeout: 30000}).click();
     cy.get('mat-option').contains('R09 Testing').click();
     // cy.solveGoogleReCAPTCHA();
     cy.get('button').contains('Submit').click();
@@ -48,7 +48,7 @@ describe('Anonymous submission', () => {
     cy.get('mat-error').first().should('contain', 'Not a valid email')
 
     cy.get('input[formcontrolname="email"]').type('@whoknows.gov')
-    cy.get('mat-select[formcontrolname="response"]').click();
+    cy.get('mat-select[formcontrolname="response"]:not([aria-disabled="true"])', {timeout: 30000}).click();
     cy.get('mat-option', {timeout: 30000}).contains('Geosecure test').click();
     // cy.solveGoogleReCAPTCHA();
 
